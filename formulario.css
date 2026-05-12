@@ -1,0 +1,382 @@
+/* Fuente general */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Fondo general con degradado verde-amarillo */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #009b3a 0%, #ffdf00 50%, #002776 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 10px;
+    color: #022;
+}
+
+/* Título principal estilo “torcida” */
+h1 {
+    text-align: center;
+    color: #ffdf00;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+/* Contenedor del formulario con estilo de tarjeta */
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 25px 20px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    border: 3px solid #009b3a;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Detalle decorativo tipo bandera en la esquina */
+.form-container::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at 30% 30%, #ffdf00 0, #ffdf00 40%, #002776 41%, #002776 70%, transparent 71%);
+    opacity: 0.9;
+}
+
+/* Formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Etiquetas */
+label {
+    font-weight: 600;
+    color: #004225;
+    margin-top: 8px;
+}
+
+/* Inputs y select */
+input[type="text"],
+input[type="number"],
+select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 2px solid #009b3a;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background-color: #f9fff5;
+}
+
+/* Hover y focus */
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: #ffdf00;
+    box-shadow: 0 0 0 3px rgba(255, 223, 0, 0.4);
+    background-color: #ffffff;
+}
+
+/* Mensaje de éxito */
+.mensaje-exito {
+    background-color: rgba(0, 155, 58, 0.95);
+    color: #ffdf00;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Botones generales */
+button {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+/* Botón principal: verde selección */
+button[type="submit"] {
+    background: linear-gradient(135deg, #009b3a, #00c851);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 155, 58, 0.5);
+}
+
+/* Botón secundario: amarillo con borde azul */
+button[type="button"] {
+    background: #ffdf00;
+    color: #002776;
+    border: 2px solid #002776;
+    box-shadow: 0 4px 10px rgba(0, 39, 118, 0.4);
+}
+
+/* Efecto hover en botones */
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Efecto active */
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive pequeño */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 8px;
+    }
+
+    .form-container {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+}
+/* Botón principal: pulso suave tipo “gol contenido” */
+button[type="submit"] {
+    background: linear-gradient(135deg, #009b3a, #00c851);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: pulsoSuave 3s ease-in-out infinite;
+}
+
+/* Botón secundario: onda ligera como bandera ondeando */
+button[type="button"] {
+    background: #ffdf00;
+    color: #002776;
+    border: 2px solid #002776;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+button[type="button"]:hover {
+    animation: ondaBandera 1.8s ease-in-out infinite;
+}
+
+/* Animación de entrada suave para el mensaje de éxito */
+.mensaje-exito {
+    animation: entradaFiesta 0.8s ease-out;
+}
+
+/* ================== KEYFRAMES SUAVES ================== */
+
+@keyframes pulsoSuave {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 6px rgba(0, 155, 58, 0.4); }
+    50% { transform: scale(1.03); box-shadow: 0 0 14px rgba(0, 255, 120, 0.6); }
+}
+
+@keyframes ondaBandera {
+    0% { transform: skewX(0deg); }
+    25% { transform: skewX(3deg); }
+    50% { transform: skewX(0deg); }
+    75% { transform: skewX(-3deg); }
+    100% { transform: skewX(0deg); }
+}
+
+@keyframes entradaFiesta {
+    0% { opacity: 0; transform: translateY(-8px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+/* Fondo con degradado animado tipo fiesta brasileña */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #009b3a, #ffdf00, #002776);
+    background-size: 300% 300%;
+    animation: brasilBackground 12s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 10px;
+}
+
+/* Título con efecto de brillo */
+h1 {
+    text-align: center;
+    color: #ffdf00;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    font-weight: 800;
+    animation: tituloBrilla 3s ease-in-out infinite;
+}
+
+/* Contenedor con leve “bamboleo” tipo ola de torcida */
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 25px 20px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    border: 3px solid #009b3a;
+    position: relative;
+    overflow: hidden;
+    animation: sambaCard 6s ease-in-out infinite;
+}
+
+/* Detalle tipo balón girando en la esquina */
+.form-container::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at 30% 30%, #ffdf00 0, #ffdf00 40%, #002776 41%, #002776 70%, transparent 71%);
+    opacity: 0.9;
+    animation: balonGira 5s linear infinite;
+}
+
+/* Botón de Guardar con efecto “gol” (late) */
+button[type="submit"] {
+    background: linear-gradient(135deg, #009b3a, #00c851);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 155, 58, 0.5);
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    animation: golPulse 2.2s ease-in-out infinite;
+}
+
+/* Botón de Ver Tabla con efecto bandera ondeando al pasar el mouse */
+button[type="button"] {
+    background: #ffdf00;
+    color: #002776;
+    border: 2px solid #002776;
+    box-shadow: 0 4px 10px rgba(0, 39, 118, 0.4);
+    border-radius: 999px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button[type="button"]:hover {
+    animation: banderaWave 1.2s ease-in-out infinite;
+}
+
+/* Mensaje de éxito con entrada tipo celebración */
+.mensaje-exito {
+    background-color: rgba(0, 155, 58, 0.95);
+    color: #ffdf00;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    animation: celebraIn 0.6s ease-out;
+}
+
+/* ================== KEYFRAMES ================== */
+
+@keyframes brasilBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes tituloBrilla {
+    0%, 100% { text-shadow: 0 0 8px rgba(0,0,0,0.6); transform: scale(1); }
+    50% { text-shadow: 0 0 18px rgba(255,255,255,0.9); transform: scale(1.03); }
+}
+
+@keyframes sambaCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes balonGira {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes golPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 10px rgba(0, 155, 58, 0.5); }
+    50% { transform: scale(1.06); box-shadow: 0 0 20px rgba(0, 255, 100, 0.9); }
+}
+
+@keyframes banderaWave {
+    0% { transform: skewX(0deg); }
+    25% { transform: skewX(6deg); }
+    50% { transform: skewX(0deg); }
+    75% { transform: skewX(-6deg); }
+    100% { transform: skewX(0deg); }
+}
+
+@keyframes celebraIn {
+    0% { transform: translateY(-10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+/* Contenedor de lluvia */
+.lluvia-brasil {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+/* Elementos de lluvia (balones o logos) */
+.icono-lluvia {
+    position: absolute;
+    animation: caerIconos linear infinite;
+    opacity: 0.95;
+    transform-origin: center;
+}
+
+/* Animación suave */
+@keyframes caerIconos {
+    0% {
+        transform: translateY(-120px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.8;
+    }
+}

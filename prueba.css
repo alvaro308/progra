@@ -1,0 +1,196 @@
+/* ======== FONDO GENERAL ======== */
+body {
+  background: radial-gradient(circle at top, #0a0f1f 0%, #05060a 100%);
+  font-family: "Orbitron", sans-serif;
+  color: #e0e0e0;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ======== TÍTULO ======== */
+h1 {
+  color: #00eaff;
+  text-shadow: 0 0 15px #00eaff, 0 0 30px #00eaff55;
+  font-size: 42px;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+/* ======== TABLA ======== */
+table {
+  width: 95%;
+  margin: auto;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 25px #00eaff55;
+  border: 1px solid #00eaff33;
+  animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px #00eaff33; }
+  to   { box-shadow: 0 0 35px #00eaff88; }
+}
+
+/* ======== ENCABEZADOS ======== */
+th {
+  background: linear-gradient(90deg, #00eaff22, #007bff22);
+  padding: 14px;
+  font-size: 17px;
+  color: #00eaff;
+  text-shadow: 0 0 8px #00eaff;
+  border-bottom: 2px solid #00eaff55;
+  letter-spacing: 1px;
+}
+
+/* ======== CELDAS ======== */
+td {
+  padding: 14px;
+  border-bottom: 1px solid #ffffff22;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+/* ======== HOVER FILA ======== */
+tr:hover {
+  background: rgba(0, 234, 255, 0.08);
+  transform: scale(1.01);
+}
+
+/* ======== EQUIPO ======== */
+.equipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ======== LOGOS ======== */
+.logo {
+  width: 75px;
+  height: 75px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 0 8px #00eaff);
+  padding: 8px;
+  margin-bottom: 6px;
+  transition: 0.3s;
+}
+
+.logo:hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 12px #00eaff);
+}
+
+/* ======== NOMBRE DEL EQUIPO ======== */
+.nombre-equipo {
+  font-size: 13px;
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* ======== ANIMACIÓN FILA POR FILA ======== */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(25px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+table tr {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* ======== LOGOS DE EQUIPOS ======== */
+.barcelona { background-image: url("https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg"); }
+.realmadrid { background-image: url("https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"); }
+.manutd { background-image: url("https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg"); }
+.liverpool { background-image: url("https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg"); }
+.milan { background-image: url("https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg"); }
+.manchestercity { background-image: url("https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg"); }
+.chelsea { background-image: url("https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg"); }
+.tottenham { background-image: url("https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg"); }
+.arsenal { background-image: url("https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg"); }
+.intermiami { background-image: url("https://upload.wikimedia.org/wikipedia/en/5/5c/Inter_Miami_CF_logo.svg"); }
+.argentina { background-image: url("https://assets.football-logos.cc/logos/argentina/700x700/argentina-national-team.dc15f456.png"); }
+.portugal { background-image: url("https://assets.football-logos.cc/logos/portugal/700x700/portuguese-football-federation.21becde8.png"); }
+.benfica { background-image: url("https://upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg"); }
+.porto { background-image: url("https://upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto.svg"); }
+
+/* ======== TROFEOS (3D + HOLOGRAMA + GLOW) ======== */
+.trofeos-box {
+    margin-top: 20px;
+    padding: 25px;
+    background: rgba(0, 234, 255, 0.06);
+    border: 1px solid #00eaff55;
+    border-radius: 14px;
+    box-shadow: 0 0 25px #00eaff55;
+    backdrop-filter: blur(10px);
+}
+
+.trofeos-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 0;
+    list-style: none;
+}
+
+.trofeo-item {
+    width: 150px;
+    text-align: center;
+    padding: 18px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(0,255,255,0.08), rgba(0,100,255,0.08));
+    border: 1px solid #00eaff55;
+    box-shadow: 0 0 12px #00eaff55, inset 0 0 12px #00eaff33;
+    transition: 0.4s;
+    transform-style: preserve-3d;
+    perspective: 800px;
+    position: relative;
+}
+
+.trofeo-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 0%, rgba(0,255,255,0.15) 50%, transparent 100%);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.trofeo-item:hover {
+    transform: rotateY(12deg) rotateX(8deg) scale(1.12);
+    box-shadow: 0 0 20px #00eaffaa, inset 0 0 20px #00eaff55;
+}
+
+.trofeo-item:hover::before {
+    opacity: 1;
+}
+
+.trofeo-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px #00eaff);
+    transition: 0.3s;
+}
+
+.trofeo-item:hover .trofeo-img {
+    filter: drop-shadow(0 0 18px #00eaff);
+    transform: scale(1.15);
+}
+
+.trofeo-text {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff;
+    font-weight: bold;
+    letter-spacing: 1px;
+}

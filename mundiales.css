@@ -1,0 +1,309 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    animation: parallaxMove 25s linear infinite alternate;
+    backdrop-filter: blur(3px);
+    transition: backdrop-filter 1s ease;
+}
+
+@keyframes parallaxMove {
+    from { background-position: center top; }
+    to   { background-position: center bottom; }
+}
+
+body.uefa-pro {
+    backdrop-filter: blur(8px);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(2px 2px at 20% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 80% 30%, #fff, transparent),
+        radial-gradient(2px 2px at 40% 80%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 60%, #fff, transparent);
+    opacity: .4;
+    animation: starsMove 20s linear infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes starsMove {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-40px); }
+}
+
+.overlay {
+    background: rgba(0,0,30,.75);
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+.overlay::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 10, 40, 0.75),
+        rgba(0, 5, 25, 0.85)
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #0033cc;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 10px #0055ff;
+    z-index: 9999;
+    transition: .3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #0088ff;
+}
+
+body.uefa-pro .overlay {
+    background: rgba(0, 0, 30, 0.65);
+}
+
+body.uefa-pro h1,
+body.uefa-pro .section-title {
+    text-shadow: 0 0 25px #00aaff, 0 0 45px #0077ff, 0 0 70px #0044ff;
+}
+
+body.uefa-pro .table-container {
+    background: linear-gradient(
+        135deg,
+        rgba(0, 30, 80, 0.9),
+        rgba(0, 10, 40, 0.9)
+    );
+    box-shadow: 0 0 40px #0066ff;
+}
+
+body.uefa-pro thead {
+    background: linear-gradient(90deg, #0033cc, #0088ff);
+}
+
+body.uefa-pro .counter-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 120, 255, 0.6);
+    box-shadow: 0 0 20px #0088ff;
+}
+
+body.uefa-pro .team-cell img {
+    filter: drop-shadow(0 0 12px #00c3ff);
+}
+
+body.uefa-pro .search-box input {
+    background: rgba(0, 0, 60, 0.9);
+    border-color: #0099ff;
+    box-shadow: 0 0 15px #0099ff;
+}
+
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #00aaff;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #0077ff; }
+    to   { text-shadow: 0 0 25px #00ccff; }
+}
+
+.subtitle {
+    text-align: center;
+    color: #cce0ff;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    max-width: 400px;
+    margin: 0 auto 20px auto;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 999px;
+    border: 1px solid #0077ff;
+    background: rgba(0,10,40,.9);
+    color: #fff;
+    outline: none;
+}
+
+.champions-counter {
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    padding: 20px;
+    background: rgba(0,20,60,.8);
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0,100,255,.5);
+}
+
+.champions-counter h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 15px;
+}
+
+.counter-card {
+    background: rgba(255,255,255,.08);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: .3s;
+}
+
+.counter-card:hover {
+    transform: scale(1.08);
+    background: rgba(0,120,255,.3);
+}
+
+.counter-card.gold { border: 2px solid gold; }
+.counter-card.silver { border: 2px solid silver; }
+.counter-card.bronze { border: 2px solid #cd7f32; }
+
+.count {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00c3ff;
+}
+
+.table-container {
+    max-width: 1100px;
+    margin: 0 auto 30px auto;
+    background: rgba(10,20,50,.85);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0,100,255,.5);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: linear-gradient(90deg,#001a66,#0044cc);
+}
+
+th, td {
+    padding: 10px;
+    font-size: 14px;
+}
+
+tbody tr {
+    animation: fadeUp .5s ease forwards;
+    opacity: 0;
+}
+
+tbody tr:nth-child(even) { background: rgba(255,255,255,.04); }
+tbody tr:nth-child(odd)  { background: rgba(255,255,255,.08); }
+
+tbody tr:hover {
+    background: rgba(0,140,255,.35);
+    transform: scale(1.02);
+}
+
+.team-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.team-cell img {
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(0 0 5px #00aaff);
+    transition: .3s;
+}
+
+.team-cell img:hover {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.section-title {
+    text-align: center;
+    margin: 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@keyframes fadeUp {
+    from { transform: translateY(15px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+    th, td {
+        font-size: 12px;
+        padding: 8px;
+    }
+    .team-cell img {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+.ucl-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 25px 0 40px 0;
+}
+
+.ucl-btn {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ucl-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* Botón verde estilo “Juego de Fútbol” */
+.game-btn {
+    background: linear-gradient(135deg, #c8ffb0, #6aff6a);
+}
+
+/* Botón amarillo estilo “Redes Sociales” */
+.social-btn {
+    background: linear-gradient(135deg, #ffe680, #d4a300);
+}
+/* Botón azul estilo “Historia del Mundial” */
+.worldcup-btn {
+    background: linear-gradient(135deg, #b0d8ff, #3fa0ff);
+}
+

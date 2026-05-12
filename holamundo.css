@@ -1,0 +1,52 @@
+.tabla {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-family: Arial, sans-serif;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+}
+ 
+.tabla thead {
+
+    background-color: #4A90E2;
+
+    color: white;
+
+}
+ 
+.tabla th,
+
+.tabla td {
+
+    padding: 12px 15px;
+
+    text-align: left;
+
+}
+ 
+.tabla tbody tr {
+
+    border-bottom: 1px solid #ddd;
+
+}
+ 
+.tabla tbody tr:nth-child(even) {
+
+    background-color: #f7f9fc;
+
+}
+ 
+.tabla tbody tr:hover {
+
+    background-color: #eef4ff;
+
+}
+ 

@@ -1,0 +1,135 @@
+/* Fuente profesional */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #dfe9f3, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Contenedor con efecto glassmorphism */
+.overlay {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 40px 50px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 350px;
+    animation: slideUp 0.8s ease-out;
+}
+
+/* Animación del contenedor */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.overlay h1 {
+    margin-bottom: 30px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #222;
+}
+
+/* Botón base */
+.btn-red {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeInButtons 0.6s ease forwards;
+}
+
+/* Animación escalonada */
+.btn-red:nth-child(2) { animation-delay: 0.2s; }
+.btn-red:nth-child(3) { animation-delay: 0.35s; }
+.btn-red:nth-child(4) { animation-delay: 0.5s; }
+.btn-red:nth-child(5) { animation-delay: 0.65s; }
+.btn-red:nth-child(6) { animation-delay: 0.8s; }
+
+@keyframes fadeInButtons {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Íconos */
+.icono {
+    width: 28px;
+    height: 28px;
+}
+
+/* Bordes animados */
+.btn-red::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 2px;
+    background: linear-gradient(120deg, #ffffff55, #ffffff00, #ffffff55);
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    animation: borderMove 3s linear infinite;
+}
+
+@keyframes borderMove {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Hover suave */
+.btn-red:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+/* Efecto clic */
+.btn-red:active {
+    transform: scale(0.97);
+}
+
+/* Colores oficiales */
+.instagram { background: #E1306C; }
+.instagram:hover { background: #c02559; }
+
+.tiktok { background: #000000; }
+.tiktok:hover { background: #222222; }
+
+.discord { background: #5865F2; }
+.discord:hover { background: #4752c4; }
+
+.twitch { background: #9146FF; }
+.twitch:hover { background: #7a2fe0; }
+
+.youtube { background: #FF0000; }
+.youtube:hover { background: #cc0000; }
