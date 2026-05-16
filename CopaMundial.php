@@ -113,7 +113,7 @@ $rankMap = array_keys($sorted);
 </footer>
  
 <script>
-// contador animado de títulos
+// contador animado de títulos prueba 
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".count").forEach(c => {
         const target = +c.dataset.count;
@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
             n += step;
             if (n >= target) n = target;
             c.textContent = n;
-            if (n < target) requestAnimationFrame(animate);
+            if (n < target) requestAnimationFrame(animate)-;
         };
         animate();
     });
